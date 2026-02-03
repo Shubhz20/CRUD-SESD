@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const bookRoutes = require('./routes/bookRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -14,7 +15,12 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/books', bookRoutes);
 
 // Serve static files
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, '../public')));
+
+// Root route to ensure index.html is served
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
+});
 
 
 app.use((req, res, next) => {
