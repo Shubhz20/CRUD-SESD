@@ -13,8 +13,9 @@ const protect = async (req, res, next) => {
   }
 
   try {
+  
     // In a real app we would use promisify(jwt.verify)
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default_secret_key');
     const currentUser = await userRepository.findById(decoded.id);
     
     if (!currentUser) {

@@ -11,10 +11,8 @@ class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
-    // User model will be instantiated in repo
     const user = await userRepository.create({ username, password: hashedPassword });
     
-    // Create a safe user object to return
     const safeUser = { id: user.id, username: user.username };
     return safeUser;
   }
@@ -25,7 +23,7 @@ class AuthService {
       throw new AppError('Invalid credentials', 401);
     }
 
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET || 'default_secret_key', { expiresIn: '1h' });
     return { token, user: { id: user.id, username: user.username } };
   }
 }
